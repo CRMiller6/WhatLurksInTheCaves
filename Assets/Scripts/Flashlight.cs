@@ -25,6 +25,11 @@ public class Flashlight : MonoBehaviour
    public SpriteRenderer middleDoorSprite;
    public SpriteRenderer rightDoorSprite;
    public SpriteRenderer backDoorSprite;
+
+   public GameObject leftFlashHitBox;
+   public GameObject midFlashHitBox;
+   public GameObject rightFlashHitBox;
+   public GameObject backFlashHitBox;
    
    public float leftFlashTime;
    public float middleFlashTime;
@@ -55,6 +60,8 @@ public class Flashlight : MonoBehaviour
    public bool leftFlashing = false;
    public bool rightFlashing = false;
 
+   public GameObject spotLightFlashLight;
+
    public int doorCounter = 0;
 
    public float flashLightCooldown = 0f;
@@ -78,6 +85,8 @@ public class Flashlight : MonoBehaviour
    public float timeNeededToFlashAway = 0.3f;
 
    public Animator cameraAnimator;
+
+
 
    void Start()
    {
@@ -105,10 +114,11 @@ public class Flashlight : MonoBehaviour
             stopFlashingTheMiddleDoor();
             stopFlashingTheRightDoor();
         }
-        else if (flashLightOn == true)
+        else if (flashLightOn == true && (leftFlashing == true || midFlashing == true || rightFlashing == true))
         {
             flashLightBattery -= Time.deltaTime;
         }
+
 
         if (flashLightBattery <= (totalBatteryForSection * 0.85))
         {
@@ -216,11 +226,13 @@ public class Flashlight : MonoBehaviour
         {
             flashLightOn = true;
             flashLightCooldown = 0;
+            spotLightFlashLight.SetActive(true);
         }
         else if (flashLightOn == true)
         {
             flashLightOn = false;
             flashLightCooldown = 0;
+            spotLightFlashLight.SetActive(false);
         }
    }
 
