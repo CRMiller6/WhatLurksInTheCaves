@@ -289,7 +289,7 @@ Transform:
   m_GameObject: {fileID: 97075411}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.809, y: -3, z: -0.288}
+  m_LocalPosition: {x: 5.809, y: -3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1584,7 +1584,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: stopFlashingTheMiddleDoor
+          m_MethodName: StopFlashingTheMiddleDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -1600,7 +1600,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: flashTheMiddleDoor
+          m_MethodName: FlashTheMiddleDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -1616,7 +1616,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: flashTheMiddleDoor
+          m_MethodName: FlashTheMiddleDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -1650,7 +1650,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1672,7 +1672,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1707405152}
         m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-        m_MethodName: flashTheMiddleDoor
+        m_MethodName: FlashTheMiddleDoor
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2148,6 +2148,7 @@ MonoBehaviour:
   flashedAwayLeft: 1
   flashedAwayMid: 1
   flashedAwayRight: 1
+  flashedAwayBack: 1
   flashedAwayDave: 1
   flashedAwayJohn: 1
   doorsTillPlayerDave: 0
@@ -2155,6 +2156,8 @@ MonoBehaviour:
   pickLeftDoor: 1
   pickMiddleDoor: 2
   pickRightDoor: 3
+  pickBackDoor: 4
+  playerPickDoor: 0
   isDave: 1
   isJohn: 0
   pickNextDoorDave: 0
@@ -2167,8 +2170,11 @@ MonoBehaviour:
   doorDeathTell: {fileID: 479733726}
   demoScreen: {fileID: 1189997829}
   instructions: {fileID: 1298991837}
+  tempVignettePNG: {fileID: 1944217896}
   animationStall: 0
   stallTime: 1
+  justAvoided: 1
+  flashedBack: 1
 --- !u!4 &1178907800
 Transform:
   m_ObjectHideFlags: 0
@@ -2394,7 +2400,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: stopFlashingTheLeftDoor
+          m_MethodName: StopFlashingTheLeftDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2410,7 +2416,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: flashTheLeftDoor
+          m_MethodName: FlashTheLeftDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2426,7 +2432,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: flashTheLeftDoor
+          m_MethodName: FlashTheLeftDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2460,7 +2466,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2482,7 +2488,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1707405152}
         m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-        m_MethodName: flashTheLeftDoor
+        m_MethodName: FlashTheLeftDoor
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2725,7 +2731,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: stopFlashingTheRightDoor
+          m_MethodName: StopFlashingTheRightDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2741,7 +2747,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: flashTheRightDoor
+          m_MethodName: FlashTheRightDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2757,7 +2763,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 1707405152}
           m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-          m_MethodName: flashTheRightDoor
+          m_MethodName: FlashTheRightDoor
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -2791,7 +2797,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2813,7 +2819,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1707405152}
         m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
-        m_MethodName: flashTheRightDoor
+        m_MethodName: FlashTheRightDoor
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3000,6 +3006,200 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1298991837}
   m_CullTransparentMesh: 1
+--- !u!1 &1306017547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1306017548}
+  - component: {fileID: 1306017552}
+  - component: {fileID: 1306017551}
+  - component: {fileID: 1306017550}
+  - component: {fileID: 1306017549}
+  m_Layer: 5
+  m_Name: Back
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1306017548
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306017547}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.4027474, y: 15, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1480124144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 7.5276, y: 4}
+  m_SizeDelta: {x: 160, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1306017549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306017547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1707405152}
+          m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
+          m_MethodName: StopFlashingTheBackDoor
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1707405152}
+          m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
+          m_MethodName: FlashTheBackDoor
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1707405152}
+          m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
+          m_MethodName: FlashTheBackDoor
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &1306017550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306017547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0.09803922}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0.003921569}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.003921569}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1306017551}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1707405152}
+        m_TargetAssemblyTypeName: Flashlight, Assembly-CSharp
+        m_MethodName: FlashTheBackDoor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1306017551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306017547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1306017552
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306017547}
+  m_CullTransparentMesh: 1
 --- !u!1 &1325202439
 GameObject:
   m_ObjectHideFlags: 0
@@ -3101,7 +3301,7 @@ Transform:
   m_GameObject: {fileID: 1423858813}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.619, y: 3, z: 0.288}
+  m_LocalPosition: {x: -1.97, y: 4.31, z: 0.288}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3124,7 +3324,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.56
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.03
+  m_Intensity: 0.1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000eb637920a9488e81ad8496dd0d6090161d39d672
@@ -3148,7 +3348,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 7
+  m_PointLightOuterRadius: 9
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -3325,11 +3525,13 @@ RectTransform:
   - {fileID: 975642461}
   - {fileID: 1272197037}
   - {fileID: 1291212315}
+  - {fileID: 1306017548}
   - {fileID: 631409175}
   - {fileID: 1189997830}
   - {fileID: 1298991838}
   - {fileID: 1325202440}
   - {fileID: 1476548370}
+  - {fileID: 1944217899}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3380,7 +3582,7 @@ MonoBehaviour:
   leftFlashHitBox: {fileID: 1272197036}
   midFlashHitBox: {fileID: 975642460}
   rightFlashHitBox: {fileID: 1291212314}
-  backFlashHitBox: {fileID: 0}
+  backFlashHitBox: {fileID: 1306017547}
   leftFlashTime: 0
   middleFlashTime: 0
   rightFlashTime: 0
@@ -3397,10 +3599,12 @@ MonoBehaviour:
   lDoorSelect: 0
   mDoorSelect: 0
   rDoorSelect: 0
+  bDoorSelect: 0
   flashLightOn: 0
   midFlashing: 0
   leftFlashing: 0
   rightFlashing: 0
+  backFlashing: 0
   spotLightFlashLight: {fileID: 77382349}
   doorCounter: 0
   flashLightCooldown: 0
@@ -3410,6 +3614,7 @@ MonoBehaviour:
   justExitMiddle: 0
   justExitLeft: 1
   justExitRight: 1
+  justExitBack: 1
   timeToEnterDoor: 0.2
   midDoorCounter: 0
   leftDoorCounter: 0
@@ -3908,6 +4113,81 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1944217896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1944217899}
+  - component: {fileID: 1944217898}
+  - component: {fileID: 1944217897}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1944217897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944217896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.11764706}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: df1140bb3b26a4481bcdec99ce678862, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1944217898
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944217896}
+  m_CullTransparentMesh: 1
+--- !u!224 &1944217899
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944217896}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 9.4, y: 5.3, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1480124144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2044208523
 GameObject:
   m_ObjectHideFlags: 0

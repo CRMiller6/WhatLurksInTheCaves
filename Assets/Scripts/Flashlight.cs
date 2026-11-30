@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System;
 using UnityEngine.SceneManagement;
-using System.Collections.Generic;
+// using System.Collections.Generic;
+
 
 
 
@@ -12,7 +12,7 @@ public class Flashlight : MonoBehaviour
 {
    public BasicMonsterManager basicMonsterManagerRefrence;
 
-   public bool turnedBack;
+   public bool turnedBack = false;
 
    public GameObject leftDoor;
    public GameObject middleDoor;
@@ -53,12 +53,13 @@ public class Flashlight : MonoBehaviour
    public bool lDoorSelect = false;
    public bool mDoorSelect = false;
    public bool rDoorSelect = false;
-   //private bool bDoorSelect = false;
+   public bool bDoorSelect = false;
 
    public bool flashLightOn = false;
    public bool midFlashing = false;
    public bool leftFlashing = false;
    public bool rightFlashing = false;
+   public bool backFlashing = false;
 
    public GameObject spotLightFlashLight;
 
@@ -73,6 +74,7 @@ public class Flashlight : MonoBehaviour
    public float justExitMiddle = 1f;
    public float justExitLeft = 1f;
    public float justExitRight = 1f;
+   public float justExitBack = 1f;
 
    public float timeToEnterDoor = 1f;
 
@@ -110,45 +112,23 @@ public class Flashlight : MonoBehaviour
 
         if (flashLightOn == false || flashLightBattery <= 0)
         {
-            stopFlashingTheLeftDoor();
-            stopFlashingTheMiddleDoor();
-            stopFlashingTheRightDoor();
+            StopFlashingTheLeftDoor();
+            StopFlashingTheMiddleDoor();
+            StopFlashingTheRightDoor();
+            StopFlashingTheBackDoor();
         }
-        else if (flashLightOn == true && (leftFlashing == true || midFlashing == true || rightFlashing == true))
+        
+        if (flashLightOn == true && (leftFlashing == true || midFlashing == true || rightFlashing == true || backFlashing == true))
         {
             flashLightBattery -= Time.deltaTime;
         }
 
-
-        if (flashLightBattery <= (totalBatteryForSection * 0.85))
-        {
-            Debug.Log("85% battery");
-            batteryBarsHolder.transform.GetChild(0).gameObject.SetActive(false);
-        }
-        if (flashLightBattery <= (totalBatteryForSection * 0.65))
-        {
-            Debug.Log("65% battery");
-            batteryBarsHolder.transform.GetChild(1).gameObject.SetActive(false);
-        }
-        if (flashLightBattery <= (totalBatteryForSection * 0.45))
-        {
-            Debug.Log("45% battery");
-            batteryBarsHolder.transform.GetChild(2).gameObject.SetActive(false);
-        }
-        if (flashLightBattery <= (totalBatteryForSection * 0.25))
-        {
-            Debug.Log("25% battery");
-            batteryBarsHolder.transform.GetChild(3).gameObject.SetActive(false);
-        }
-        if (flashLightBattery <= 0)
-        {
-            Debug.Log("0% battery");
-            batteryBarsHolder.transform.GetChild(4).gameObject.SetActive(false);
-        }
+        RemoveBatteryIcon();
 
         justExitMiddle += Time.deltaTime;
         justExitLeft += Time.deltaTime;
         justExitRight += Time.deltaTime;
+        justExitBack += Time.deltaTime;
 
         doorJustOpenedTimer += Time.deltaTime;
 
@@ -157,7 +137,7 @@ public class Flashlight : MonoBehaviour
         doorEnterText.text = "Left: " + leftDoorEnterTimer + "\n" + "Mid: " + middleDoorEnterTimer + "\n" + "Right: " + rightDoorEnterTimer + "\n" + "Back: " + backDoorEnterTimer;
         totalDoorsEnteredText.text = "Total: " + totalDoorsCounter + "\n" + "Left: " + leftDoorCounter + "\n" + "Mid: " + midDoorCounter + "\n" + "Right: " + rightDoorCounter + "\n" + "Back: " + backDoorCounter;
 
-        if (Input.GetKey(KeyCode.A) && (doorJustOpenedTimer >= doorMoveAnimTime) && (mDoorSelect == false && rDoorSelect == false && turnedBack == false))
+        if (Input.GetKey(KeyCode.A) && (doorJustOpenedTimer >= doorMoveAnimTime) && (mDoorSelect == false && rDoorSelect == false && turnedBack == false && bDoorSelect == false))
         {    
             lDoorSelect = true;
             leftDoorEnterTimer += Time.deltaTime;
@@ -167,7 +147,7 @@ public class Flashlight : MonoBehaviour
             lDoorSelect = false;
         }
 
-        if (Input.GetKey(KeyCode.W) && (doorJustOpenedTimer >= doorMoveAnimTime) && (lDoorSelect == false && rDoorSelect == false && turnedBack == false))
+        if (Input.GetKey(KeyCode.W) && (doorJustOpenedTimer >= doorMoveAnimTime) && (lDoorSelect == false && rDoorSelect == false && turnedBack == false && bDoorSelect == false))
         {    
             mDoorSelect = true;
             middleDoorEnterTimer += Time.deltaTime;
@@ -177,7 +157,7 @@ public class Flashlight : MonoBehaviour
             mDoorSelect = false;
         }
 
-        if (Input.GetKey(KeyCode.D) && (doorJustOpenedTimer >= doorMoveAnimTime) && (lDoorSelect == false && mDoorSelect == false && turnedBack == false))
+        if (Input.GetKey(KeyCode.D) && (doorJustOpenedTimer >= doorMoveAnimTime) && (lDoorSelect == false && mDoorSelect == false && turnedBack == false && bDoorSelect == false))
         {    
             rDoorSelect = true;
             rightDoorEnterTimer += Time.deltaTime;
@@ -185,6 +165,16 @@ public class Flashlight : MonoBehaviour
         else if (Input.GetKeyUp(KeyCode.D) && (doorJustOpenedTimer >= doorMoveAnimTime))
         {
             rDoorSelect = false;
+        }
+
+        if ((Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.W)) && (doorJustOpenedTimer >= doorMoveAnimTime) && turnedBack == true && (lDoorSelect == false && mDoorSelect == false && rDoorSelect == false))
+        {
+            bDoorSelect = true;
+            backDoorEnterTimer += Time.deltaTime;
+        }
+        else if ((Input.GetKeyUp(KeyCode.S) || Input.GetKey(KeyCode.W)) && (doorJustOpenedTimer >= doorMoveAnimTime))
+        {
+            bDoorSelect = false;
         }
 
         if (leftFlashing == true && flashLightBattery > 0)
@@ -217,8 +207,75 @@ public class Flashlight : MonoBehaviour
             }
         }
 
+        if (backFlashing == true && flashLightBattery > 0)
+        {
+            backFlashTime += Time.deltaTime;
+            if (backFlashTime >= timeNeededToFlashAway)
+            {
+                basicMonsterManagerRefrence.flashedAwayBack = true;
+                basicMonsterManagerRefrence.FlashingMonsters();
+            }
+        }
+
         moveToNextDoor();
    }
+
+   public void RemoveBatteryIcon()
+    {
+        if (flashLightBattery <= (totalBatteryForSection * 0.85))
+        {
+            Debug.Log("85% battery");
+            batteryBarsHolder.transform.GetChild(0).gameObject.SetActive(false);
+        }
+        if (flashLightBattery <= (totalBatteryForSection * 0.65))
+        {
+            Debug.Log("65% battery");
+            batteryBarsHolder.transform.GetChild(1).gameObject.SetActive(false);
+        }
+        if (flashLightBattery <= (totalBatteryForSection * 0.45))
+        {
+            Debug.Log("45% battery");
+            batteryBarsHolder.transform.GetChild(2).gameObject.SetActive(false);
+        }
+        if (flashLightBattery <= (totalBatteryForSection * 0.25))
+        {
+            Debug.Log("25% battery");
+            batteryBarsHolder.transform.GetChild(3).gameObject.SetActive(false);
+        }
+        if (flashLightBattery <= 0)
+        {
+            Debug.Log("0% battery");
+            batteryBarsHolder.transform.GetChild(4).gameObject.SetActive(false);
+        }
+    }
+
+   public void TurnAroundFlashlightHitBoxs() //called in Turn Around Script
+    {
+        if (turnedBack == true)
+        {
+            leftFlashHitBox.SetActive(false);
+            midFlashHitBox.SetActive(false);
+            rightFlashHitBox.SetActive(false);
+            backFlashHitBox.SetActive(true);
+
+            rDoorSelect = false;
+            mDoorSelect = false;
+            lDoorSelect = false;
+            turnedBack = true;
+        }
+
+        if (turnedBack == false)
+        {
+            leftFlashHitBox.SetActive(true);
+            midFlashHitBox.SetActive(true);
+            rightFlashHitBox.SetActive(true);
+            backFlashHitBox.SetActive(false);
+
+            bDoorSelect = false;
+            turnedBack = false;
+        }
+        
+    }
 
    public void flashLightOnAndOff()
    {
@@ -243,6 +300,7 @@ public class Flashlight : MonoBehaviour
             leftDoorCounter += 1;
             totalDoorsCounter += 1;
             cameraAnimator.SetTrigger("LeftCameraZoom");
+            basicMonsterManagerRefrence.playerPickDoor = 1;
             enterDoorDefaultSettings();
         }
 
@@ -251,6 +309,7 @@ public class Flashlight : MonoBehaviour
             midDoorCounter += 1;
             totalDoorsCounter += 1;
             cameraAnimator.SetTrigger("MidCameraZoom");
+            basicMonsterManagerRefrence.playerPickDoor = 2;
             enterDoorDefaultSettings();
         }
 
@@ -259,6 +318,7 @@ public class Flashlight : MonoBehaviour
             rightDoorCounter += 1;
             totalDoorsCounter += 1;
             cameraAnimator.SetTrigger("RightCameraZoom");
+            basicMonsterManagerRefrence.playerPickDoor = 3;
             enterDoorDefaultSettings();
         }
 
@@ -266,8 +326,11 @@ public class Flashlight : MonoBehaviour
         {
             backDoorCounter += 1;
             totalDoorsCounter -= 1;
+            cameraAnimator.SetTrigger("BackCameraZoom");
+            basicMonsterManagerRefrence.playerPickDoor = 4;
             enterDoorDefaultSettings();
         }
+        
 
    }
    
@@ -288,13 +351,14 @@ public class Flashlight : MonoBehaviour
         leftFlashTime = 0;
         middleFlashTime = 0;
         rightFlashTime = 0;
+        backFlashTime = 0;
 
         lDoorSelect = false;
         mDoorSelect = false;
         rDoorSelect = false;
     }
 
-   public void flashTheMiddleDoor()
+   public void FlashTheMiddleDoor()
    {
         if (justExitMiddle >= 0.1)
         {    
@@ -308,6 +372,9 @@ public class Flashlight : MonoBehaviour
 
                 rightFlashing = false;
                 rightDoorSprite.color = Color.black;
+
+                backFlashing = false;
+                backDoorSprite.color = Color.black;
             }
             else
             {
@@ -317,7 +384,7 @@ public class Flashlight : MonoBehaviour
         }
    }
 
-   public void stopFlashingTheMiddleDoor()
+   public void StopFlashingTheMiddleDoor()
    {
         middleDoorSprite.color = Color.black;
         midFlashing = false;
@@ -325,7 +392,7 @@ public class Flashlight : MonoBehaviour
         Debug.Log ("exiting mid");
    }
 
-   public void flashTheLeftDoor()
+   public void FlashTheLeftDoor()
    {
         if (justExitLeft >= 0.1)
         {
@@ -339,6 +406,9 @@ public class Flashlight : MonoBehaviour
 
                 rightFlashing = false;
                 rightDoorSprite.color = Color.black;
+
+                backFlashing = false;
+                backDoorSprite.color = Color.black;
             }
             else 
             {
@@ -348,7 +418,7 @@ public class Flashlight : MonoBehaviour
         }
    }
 
-   public void stopFlashingTheLeftDoor()
+   public void StopFlashingTheLeftDoor()
    {
         leftDoorSprite.color = Color.black;
         leftFlashing = false;
@@ -356,7 +426,7 @@ public class Flashlight : MonoBehaviour
         Debug.Log ("exiting left");
    }
 
-    public void flashTheRightDoor()
+    public void FlashTheRightDoor()
    {
         if (justExitRight >= 0.1)
         {
@@ -370,7 +440,9 @@ public class Flashlight : MonoBehaviour
 
                 leftFlashing = false;
                 leftDoorSprite.color = Color.black;
-                // Debug.Log("enter right");
+
+                backFlashing = false;
+                backDoorSprite.color = Color.black;
             }
             else 
             {
@@ -380,12 +452,46 @@ public class Flashlight : MonoBehaviour
         }
    }
 
-   public void stopFlashingTheRightDoor()
+   public void StopFlashingTheRightDoor()
    {
         rightDoorSprite.color = Color.black;
         rightFlashing = false;
         justExitRight = 0;
         Debug.Log ("exiting right");
    }
+
+   public void FlashTheBackDoor()
+    {
+        if (justExitBack >= 0.1)
+        {
+            if (flashLightOn == true && flashLightBattery > 0)
+            {
+                backDoorSprite.color = Color.yellow;
+                backFlashing = true;
+
+                leftFlashing = false;
+                leftDoorSprite.color = Color.black;
+                
+                midFlashing = false;
+                middleDoorSprite.color = Color.black;
+
+                rightFlashing = false;
+                rightDoorSprite.color = Color.black;
+            }
+            else
+            {
+                backDoorSprite.color = Color.black;
+                backFlashing = false;
+            }
+        }
+    }
+
+    public void StopFlashingTheBackDoor()
+    {
+        backDoorSprite.color = Color.black;
+        backFlashing = false;
+        justExitBack = 0;
+        Debug.Log("exiting back");
+    }
 
 }

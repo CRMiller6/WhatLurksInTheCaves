@@ -5,6 +5,7 @@ public class TurnAround : MonoBehaviour
     public bool turned = false;
 
     public Flashlight flashlightScript;
+    public XLockFollowTheMouse handFollowsScript;
 
 
     public void Turn()
@@ -15,15 +16,17 @@ public class TurnAround : MonoBehaviour
         {
             turned = true;
             flashlightScript.turnedBack = true;
-            // Debug.Log("facing back");
+            handFollowsScript.turnedAround = true;
         }
 
         else if (turned == true)
         {
             turned = false;
             flashlightScript.turnedBack = false;
-            // Debug.Log("facing front");
+            handFollowsScript.turnedAround = true;
         }
+
+        flashlightScript.TurnAroundFlashlightHitBoxs();
     }
 
 }

@@ -10,6 +10,7 @@ public class BasicMonsterManager : MonoBehaviour
     public bool flashedAwayLeft = true;
     public bool flashedAwayMid = true;
     public bool flashedAwayRight = true;
+    public bool flashedAwayBack = true;
     public bool flashedAwayDave = true;
     public bool flashedAwayJohn = true;
 
@@ -18,6 +19,9 @@ public class BasicMonsterManager : MonoBehaviour
     public int pickLeftDoor = 1;
     public int pickMiddleDoor = 2;
     public int pickRightDoor = 3;
+    public int pickBackDoor = 4;
+
+    public int playerPickDoor;
 
     public bool isDave = true;
     public bool isJohn = false;
@@ -34,9 +38,13 @@ public class BasicMonsterManager : MonoBehaviour
     public TMP_Text doorDeathTell;
     public GameObject demoScreen;
     public GameObject instructions;
+    public GameObject tempVignettePNG;
 
     public float animationStall;
     public float stallTime;
+
+    public bool justAvoided;
+    public bool flashedBack;
 
 
     void Awake()
@@ -115,12 +123,18 @@ public class BasicMonsterManager : MonoBehaviour
                 flashedAwayJohn = true;
                 johnEyesRight.SetActive(false);
             }
+            if (flashedBack == true && (pickNextDoorDave == 4 && pickNextDoorJohn == 4))
+            {
+                flashedAwayDave = true;
+                flashedAwayJohn = true;
+            }
         }
         else
         {
             flashedAwayLeft = false;
             flashedAwayMid = false;
             flashedAwayRight = false;
+            flashedBack = false;
         }
     }
 
@@ -133,12 +147,35 @@ public class BasicMonsterManager : MonoBehaviour
             if (totalDoorsCounter < 30)
             {
                     //3-5
-                if (doorsTillPlayerDave == 0 && doorsTillPlayerJohn == 0 && flashedAwayDave == true && flashedAwayJohn == true)
+
+
+                if (flashedBack == true && justAvoided == true)
+                    {
+                        doorsTillPlayerDave = Random.Range(3,6);
+                        pickNextDoorDave = Random.Range(1,3);
+                        doorsTillPlayerJohn = Random.Range(3,6);
+                        pickNextDoorJohn = Random.Range(2,4);
+
+                        //stop vignette
+                        tempVignettePNG.SetActive(false);
+                        //stop flashing/throbbing back button
+
+                        //turn off bool
+                        justAvoided = false;
+                    }
+
+                if (doorsTillPlayerDave == 0 && doorsTillPlayerJohn == 0 && (flashedAwayDave != true && flashedAwayJohn != true))
                 {
-                    doorsTillPlayerDave = Random.Range(3,6);
-                    pickNextDoorDave = Random.Range(1,3);
-                    doorsTillPlayerJohn = Random.Range(3,6);
-                    pickNextDoorJohn = Random.Range(2,4);
+                    if (playerPickDoor != pickNextDoorDave && playerPickDoor != pickNextDoorJohn)
+                    {
+                        //vignette
+                        tempVignettePNG.SetActive(true);
+                        //flashing/throbbing back button
+
+                        //set up bool
+                        justAvoided = true;
+                    }
+                    
                 }
 
 
@@ -186,6 +223,7 @@ public class BasicMonsterManager : MonoBehaviour
                 flashedAwayLeft = false;
                 flashedAwayMid = false;
                 flashedAwayRight = false;
+                flashedBack = false;
                     
 
                 Debug.Log("TDC under 30");
