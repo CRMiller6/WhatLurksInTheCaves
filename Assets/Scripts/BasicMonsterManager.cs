@@ -1,11 +1,12 @@
 
 using UnityEngine;
 using TMPro;
+// using System.Diagnostics;
 
 public class BasicMonsterManager : MonoBehaviour
 {
     public int totalDoorsCounter;
-    public int doorCounterNumber = 1;
+    public int doorCounterNumber = 0;
 
     public bool flashedAwayLeft = true;
     public bool flashedAwayMid = true;
@@ -151,9 +152,9 @@ public class BasicMonsterManager : MonoBehaviour
 
                 if (flashedBack == true && justAvoided == true)
                     {
-                        doorsTillPlayerDave = Random.Range(3,6);
+                        doorsTillPlayerDave = Random.Range(3,7);
                         pickNextDoorDave = Random.Range(1,3);
-                        doorsTillPlayerJohn = Random.Range(3,6);
+                        doorsTillPlayerJohn = Random.Range(2,6);
                         pickNextDoorJohn = Random.Range(2,4);
 
                         //stop vignette
@@ -262,10 +263,18 @@ public class BasicMonsterManager : MonoBehaviour
             {
                 //WIN
             }
+
+            doorCounterNumber += 1;
         }
         else if (totalDoorsCounter < doorCounterNumber)
         {
             //go backwards. monsters enter mid
+            Debug.Log("backwards man");
+
+            
+
+
+            doorCounterNumber -= 1;
         }
     }
 }

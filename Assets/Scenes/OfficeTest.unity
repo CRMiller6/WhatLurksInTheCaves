@@ -309,6 +309,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3953478306ca54b8d9a27002b3993769, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XLockFollowTheMouse
+  turnedAround: 0
 --- !u!1 &97834178
 GameObject:
   m_ObjectHideFlags: 0
@@ -3569,6 +3570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   basicMonsterManagerRefrence: {fileID: 1178907799}
+  turnAroundScript: {fileID: 1939232983}
   turnedBack: 0
   leftDoor: {fileID: 933675156}
   middleDoor: {fileID: 1050086424}
@@ -3583,6 +3585,7 @@ MonoBehaviour:
   midFlashHitBox: {fileID: 975642460}
   rightFlashHitBox: {fileID: 1291212314}
   backFlashHitBox: {fileID: 1306017547}
+  turnAroundButton: {fileID: 110319964}
   leftFlashTime: 0
   middleFlashTime: 0
   rightFlashTime: 0
@@ -4091,6 +4094,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   turned: 0
   flashlightScript: {fileID: 1707405152}
+  handFollowsScript: {fileID: 97075414}
 --- !u!95 &1939232984
 Animator:
   serializedVersion: 7

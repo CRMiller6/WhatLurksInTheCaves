@@ -11,6 +11,7 @@ using UnityEngine.SceneManagement;
 public class Flashlight : MonoBehaviour
 {
    public BasicMonsterManager basicMonsterManagerRefrence;
+   public TurnAround turnAroundScript;
 
    public bool turnedBack = false;
 
@@ -30,6 +31,8 @@ public class Flashlight : MonoBehaviour
    public GameObject midFlashHitBox;
    public GameObject rightFlashHitBox;
    public GameObject backFlashHitBox;
+
+   public GameObject turnAroundButton;
    
    public float leftFlashTime;
    public float middleFlashTime;
@@ -99,6 +102,10 @@ public class Flashlight : MonoBehaviour
 
     basicMonsterManagerRefrence.stallTime = doorMoveAnimTime;
     totalBatteryForSection = flashLightBattery;
+    if (totalDoorsCounter <= 1)
+        {
+            turnAroundButton.SetActive(false);
+        }
    }
 
 
@@ -177,46 +184,48 @@ public class Flashlight : MonoBehaviour
             bDoorSelect = false;
         }
 
-        if (leftFlashing == true && flashLightBattery > 0)
+        if (flashLightBattery > 0)
         {
-            leftFlashTime += Time.deltaTime;
-            if (leftFlashTime >= timeNeededToFlashAway)
+            if (leftFlashing == true)
             {
-                basicMonsterManagerRefrence.flashedAwayLeft = true;
-                basicMonsterManagerRefrence.FlashingMonsters();
+                leftFlashTime += Time.deltaTime;
+                if (leftFlashTime >= timeNeededToFlashAway)
+                {
+                    basicMonsterManagerRefrence.flashedAwayLeft = true;
+                    basicMonsterManagerRefrence.FlashingMonsters();
+                }
             }
-        }
 
-        if (midFlashing == true && flashLightBattery > 0)
-        {
-            middleFlashTime += Time.deltaTime;
-            if (middleFlashTime >= timeNeededToFlashAway)
+            if (midFlashing == true)
             {
-                basicMonsterManagerRefrence.flashedAwayMid = true;
-                basicMonsterManagerRefrence.FlashingMonsters();
+                middleFlashTime += Time.deltaTime;
+                if (middleFlashTime >= timeNeededToFlashAway)
+                {
+                    basicMonsterManagerRefrence.flashedAwayMid = true;
+                    basicMonsterManagerRefrence.FlashingMonsters();
+                }
             }
-        }
-        
-        if (rightFlashing == true && flashLightBattery > 0)
-        {
-            rightFlashTime += Time.deltaTime;
-            if (rightFlashTime >= timeNeededToFlashAway)
+            
+            if (rightFlashing == true)
             {
-                basicMonsterManagerRefrence.flashedAwayRight = true;
-                basicMonsterManagerRefrence.FlashingMonsters();
+                rightFlashTime += Time.deltaTime;
+                if (rightFlashTime >= timeNeededToFlashAway)
+                {
+                    basicMonsterManagerRefrence.flashedAwayRight = true;
+                    basicMonsterManagerRefrence.FlashingMonsters();
+                }
             }
-        }
 
-        if (backFlashing == true && flashLightBattery > 0)
-        {
-            backFlashTime += Time.deltaTime;
-            if (backFlashTime >= timeNeededToFlashAway)
+            if (backFlashing == true)
             {
-                basicMonsterManagerRefrence.flashedAwayBack = true;
-                basicMonsterManagerRefrence.FlashingMonsters();
+                backFlashTime += Time.deltaTime;
+                if (backFlashTime >= timeNeededToFlashAway)
+                {
+                    basicMonsterManagerRefrence.flashedAwayBack = true;
+                    basicMonsterManagerRefrence.FlashingMonsters();
+                }
             }
         }
-
         moveToNextDoor();
    }
 
@@ -356,6 +365,16 @@ public class Flashlight : MonoBehaviour
         lDoorSelect = false;
         mDoorSelect = false;
         rDoorSelect = false;
+
+        if (totalDoorsCounter >= 1)
+        {
+            turnAroundButton.SetActive(true);
+        }
+        else if (totalDoorsCounter < 1)
+        {
+            turnAroundButton.SetActive(false);
+            turnAroundScript.Turn();
+        }
     }
 
    public void FlashTheMiddleDoor()
