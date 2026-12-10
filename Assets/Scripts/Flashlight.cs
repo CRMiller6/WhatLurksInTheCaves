@@ -174,7 +174,7 @@ public class Flashlight : MonoBehaviour
             rDoorSelect = false;
         }
 
-        if ((Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.W)) && (doorJustOpenedTimer >= doorMoveAnimTime) && turnedBack == true && (lDoorSelect == false && mDoorSelect == false && rDoorSelect == false))
+        if ((Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.W)) && (doorJustOpenedTimer >= doorMoveAnimTime) && turnedBack == true && (lDoorSelect == false && mDoorSelect == false && rDoorSelect == false) && totalDoorsCounter > 0)
         {
             bDoorSelect = true;
             backDoorEnterTimer += Time.deltaTime;

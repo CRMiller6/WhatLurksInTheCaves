@@ -32,8 +32,10 @@ public class BasicMonsterManager : MonoBehaviour
 
     public GameObject daveEyesLeft;
     public GameObject daveEyesMid;
+    public GameObject daveEyesBack;
     public GameObject johnEyesMid;
     public GameObject johnEyesRight; 
+    public GameObject johnEyesBack;
 
     public GameObject deathScreen;
     public TMP_Text doorDeathTell;
@@ -45,7 +47,9 @@ public class BasicMonsterManager : MonoBehaviour
     public float stallTime;
 
     public bool justAvoided;
-    public bool flashedBack;
+
+    public GameObject realHand;
+    public GameObject fakeHand;
 
 
     void Awake()
@@ -58,8 +62,13 @@ public class BasicMonsterManager : MonoBehaviour
     {
         daveEyesLeft.SetActive(false);
         daveEyesMid.SetActive(false);
+        daveEyesBack.SetActive(false);
+
         johnEyesMid.SetActive(false);
         johnEyesRight.SetActive(false);
+        johnEyesBack.SetActive(false);
+
+        fakeHand.SetActive(false);
     }
 
     // Update is called once per frame
@@ -67,9 +76,19 @@ public class BasicMonsterManager : MonoBehaviour
     {
         animationStall += Time.deltaTime;
 
+        if (animationStall <= stallTime)
+        {
+            realHand.SetActive(false);
+            fakeHand.SetActive(true);
+        }
+
         if ((animationStall + 0.3) >= stallTime)
         {
-            if (doorsTillPlayerDave == 0)
+            realHand.SetActive(true);
+            fakeHand.SetActive(false);
+
+
+            if (doorsTillPlayerDave == 0 && justAvoided == false)
             {
                 if (pickNextDoorDave == 1 && flashedAwayDave == false)
                 {
@@ -81,7 +100,7 @@ public class BasicMonsterManager : MonoBehaviour
                 }
             }
 
-            if (doorsTillPlayerJohn == 0)
+            if (doorsTillPlayerJohn == 0 && justAvoided == false)
             {
                 if (pickNextDoorJohn == 2 && flashedAwayJohn == false)
                 {
@@ -91,6 +110,18 @@ public class BasicMonsterManager : MonoBehaviour
                 {
                     johnEyesRight.SetActive(true);
                 }
+            }
+
+            if (justAvoided == true && flashedAwayBack == false)
+            {
+                daveEyesBack.SetActive(true);
+                johnEyesBack.SetActive(true);
+
+                daveEyesLeft.SetActive(false);
+                daveEyesMid.SetActive(false);
+
+                johnEyesMid.SetActive(false);
+                johnEyesRight.SetActive(false);
             }
         }
     }
@@ -104,30 +135,48 @@ public class BasicMonsterManager : MonoBehaviour
     {
         if (doorsTillPlayerDave == 0 || doorsTillPlayerJohn == 0)
         {
-            if (flashedAwayLeft == true && pickNextDoorDave == 1)
+            if (justAvoided == false){
+                if (flashedAwayLeft == true && pickNextDoorDave == 1)
+                {
+                    flashedAwayDave = true;
+                    daveEyesLeft.SetActive(false);
+                }
+                if (flashedAwayMid == true && pickNextDoorDave == 2 && doorsTillPlayerDave == 0)
+                {
+                    flashedAwayDave = true;
+                    daveEyesMid.SetActive(false);
+                }
+                if (flashedAwayMid == true && pickNextDoorJohn == 2 && doorsTillPlayerJohn == 0)
+                {
+                    flashedAwayJohn = true;
+                    johnEyesMid.SetActive(false);
+                }
+                if (flashedAwayRight == true && pickNextDoorJohn == 3)
+                {
+                    flashedAwayJohn = true;
+                    johnEyesRight.SetActive(false);
+                }
+                if (flashedAwayBack == true && (pickNextDoorDave == 4 && pickNextDoorJohn == 4))
+                {
+                    flashedAwayDave = true;
+                    flashedAwayJohn = true;
+                }
+            }
+
+            else if (justAvoided == true)
             {
-                flashedAwayDave = true;
+                if (flashedAwayBack == true)
+                { 
+                    daveEyesBack.SetActive(false);                    
+                    johnEyesBack.SetActive(false);
+                }
+
                 daveEyesLeft.SetActive(false);
-            }
-            if (flashedAwayMid == true && pickNextDoorDave == 2 && doorsTillPlayerDave == 0)
-            {
-                flashedAwayDave = true;
                 daveEyesMid.SetActive(false);
-            }
-            if (flashedAwayMid == true && pickNextDoorJohn == 2 && doorsTillPlayerJohn == 0)
-            {
-                flashedAwayJohn = true;
+
                 johnEyesMid.SetActive(false);
-            }
-            if (flashedAwayRight == true && pickNextDoorJohn == 3)
-            {
-                flashedAwayJohn = true;
                 johnEyesRight.SetActive(false);
-            }
-            if (flashedBack == true && (pickNextDoorDave == 4 && pickNextDoorJohn == 4))
-            {
-                flashedAwayDave = true;
-                flashedAwayJohn = true;
+                    
             }
         }
         else
@@ -135,7 +184,7 @@ public class BasicMonsterManager : MonoBehaviour
             flashedAwayLeft = false;
             flashedAwayMid = false;
             flashedAwayRight = false;
-            flashedBack = false;
+            flashedAwayBack = false;
         }
     }
 
@@ -150,7 +199,7 @@ public class BasicMonsterManager : MonoBehaviour
                     //3-5
 
 
-                if (flashedBack == true && justAvoided == true)
+                if (flashedAwayBack == true && justAvoided == true)
                     {
                         doorsTillPlayerDave = Random.Range(3,7);
                         pickNextDoorDave = Random.Range(1,3);
@@ -165,7 +214,13 @@ public class BasicMonsterManager : MonoBehaviour
                         justAvoided = false;
                     }
 
-                if (doorsTillPlayerDave == 0 && doorsTillPlayerJohn == 0 && (flashedAwayDave != true && flashedAwayJohn != true))
+                else if (flashedAwayBack != true && justAvoided == true)
+                {
+                    deathScreen.SetActive(true);
+                    doorDeathTell.text = "You died on door: " + totalDoorsCounter;
+                }
+
+                else if (doorsTillPlayerDave == 0 && doorsTillPlayerJohn == 0 && (flashedAwayDave != true && flashedAwayJohn != true))
                 {
                     if (playerPickDoor != pickNextDoorDave && playerPickDoor != pickNextDoorJohn)
                     {
@@ -175,19 +230,24 @@ public class BasicMonsterManager : MonoBehaviour
 
                         //set up bool
                         justAvoided = true;
+                    }    
+                    else
+                    {
+                        deathScreen.SetActive(true);
+                        doorDeathTell.text = "You died on door: " + totalDoorsCounter;
                     }
                     
                 }
 
 
-                else if (doorsTillPlayerDave == 0 && flashedAwayDave == true)
+                else if (doorsTillPlayerDave == 0 && flashedAwayDave == true && doorsTillPlayerJohn != 0)
                 {
                     doorsTillPlayerDave = Random.Range(3,6);
                     pickNextDoorDave = Random.Range(1,3); //x through y-1
                     doorsTillPlayerJohn --;
                 }
 
-                else if (doorsTillPlayerJohn == 0 && flashedAwayJohn == true)
+                else if (doorsTillPlayerJohn == 0 && flashedAwayJohn == true && doorsTillPlayerDave != 0)
                 {
                     doorsTillPlayerJohn = Random.Range(3,6);
                     pickNextDoorJohn = Random.Range(2,4);
@@ -224,7 +284,7 @@ public class BasicMonsterManager : MonoBehaviour
                 flashedAwayLeft = false;
                 flashedAwayMid = false;
                 flashedAwayRight = false;
-                flashedBack = false;
+                flashedAwayBack = false;
                     
 
                 Debug.Log("TDC under 30");
